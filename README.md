@@ -4,7 +4,7 @@ A full-stack machine learning project that forecasts how an Indian IPO will open
 
 ![Overview page](docs/screenshots/overview.png)
 
-**Live demo:** add your Vercel link here after deployment
+**Live demo:** https://ipo-listing-gains.vercel.app
 
 > Educational project. It is not investment advice.
 
