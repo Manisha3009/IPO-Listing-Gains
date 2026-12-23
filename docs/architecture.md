@@ -60,6 +60,10 @@ A database problem while storing is logged and does not hide the forecast.
 
 **One dashboard in Next.js.** The first plan listed Streamlit pages and a separate Next.js site. Vercel cannot host a Streamlit process, and two copies of the same seven pages would have to be kept in step. All pages are therefore in Next.js, with Plotly charts.
 
+**Two ways to serve one model.** The live site runs only on Vercel. `scripts/export_vercel.py` writes the PyTorch weights, preprocessing settings and display data as JSON, and `frontend/lib/server/engine.ts` repeats the forward pass in TypeScript. The network is small, so a forecast needs no PyTorch, no second server and no waiting for a sleeping one. FastAPI with PyTorch and PostgreSQL stays available for local work, stored forecasts and retraining. Both offer the same API. The dashboard uses FastAPI if `NEXT_PUBLIC_API_URL` is set, and its built-in API otherwise.
+
+The risk of two implementations is that they drift apart. Three checks prevent it: 150 exported PyTorch answers must be reproduced in `npm test`, a Python test compares the exported files with the active model, and both run in CI.
+
 **Preprocessing as JSON.** Scikit-learn learns medians, limits and scales. They are saved as plain numbers and applied with NumPy. Loading a pickle can run hidden code and breaks between library versions. JSON does neither, and the API needs less memory. A test proves that both routes give the same output.
 
 **Checksums on model files.** `manifest.json` stores a SHA-256 for each file. A damaged or edited file is refused, `/health` returns 503, and Render keeps the previous deployment.

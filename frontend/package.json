@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test --experimental-strip-types --no-warnings tests/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/anek-latin": "^5.3.1",
@@ -15,7 +16,8 @@
     "next": "16.5.3",
     "plotly.js-basic-dist-min": "^4.4.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "read-excel-file": "^9.3.32"
   },
   "devDependencies": {
     "@types/node": "^20",

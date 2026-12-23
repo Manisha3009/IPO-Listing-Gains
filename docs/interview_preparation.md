@@ -4,7 +4,7 @@ Read this together with the code. Each answer names the file it refers to, so yo
 
 ## The project in one minute
 
-"I built a system that forecasts how an Indian IPO will open on listing day. I collected 806 real IPOs from 2006 to 2026 and found serious errors in two public datasets before training. A PyTorch multi-task network starts from the grey market premium and learns a correction. It predicts the gain, a category and a calibrated range. On 98 IPOs from 2026 it missed by 9.8 points on average. That beats ridge regression and random forest at about 11.6, but it only equals using the grey market premium directly, and my dashboard says so. FastAPI serves the model, PostgreSQL stores the data and forecasts, and a Next.js dashboard shows the results."
+"I built a system that forecasts how an Indian IPO will open on listing day. I collected 806 real IPOs from 2006 to 2026 and found serious errors in two public datasets before training. A PyTorch multi-task network starts from the grey market premium and learns a correction. It predicts the gain, a category and a calibrated range. On 98 IPOs from 2026 it missed by 9.8 points on average. That beats ridge regression and random forest at about 11.6, but it only equals using the grey market premium directly, and my dashboard says so. A Next.js dashboard on Vercel runs the exported model, and a FastAPI backend with PostgreSQL offers the same API for local use and retraining."
 
 ## The project from beginning to end
 
@@ -17,9 +17,10 @@ Read this together with the code. Each answer names the file it refers to, so yo
 7. **Evaluation** (`src/training/evaluate.py`). 2026 hold-out, baselines, walk-forward, permutation importance, range calibration.
 8. **Artifacts** (`src/inference/predict.py`). `state_dict`, JSON preprocessing, metrics and SHA-256 manifest.
 9. **API** (`backend/`). Validation, forecasts, analytics, uploads, protected retraining.
-10. **Database** (`database/`). Six tables with SQLAlchemy.
+10. **Database** (`database/`). Six tables with SQLAlchemy, used with FastAPI.
 11. **Dashboard** (`frontend/`). Seven pages in Next.js with Plotly.
-12. **Quality.** 105 automated tests, linting and GitHub Actions.
+12. **Quality.** 107 Python tests, 12 TypeScript tests, linting and GitHub Actions.
+13. **Deployment** (`scripts/export_vercel.py`, `frontend/lib/server/`). Exported weights run inside the site on Vercel.
 
 ## Concepts
 
@@ -78,10 +79,10 @@ The share of variation explained compared with always predicting the mean. 1 is 
 `POST /api/predict` receives JSON. Pydantic checks it, the service removes inputs that do not belong to the scenario, the model bundle computes the forecast, and the API returns gain, price, category, range and warnings. The forecast is stored with a time stamp.
 
 **How is the model deployed?**
-The weights and settings are files in the repository. Render installs the CPU version of PyTorch, builds the dataset and starts Uvicorn. At start-up the API verifies the checksums and loads the model once. If that fails, the health check fails and Render keeps the old version. (Say this only after you have deployed it yourself.)
+The live site runs on Vercel. After training, a script exports the PyTorch weights and the preprocessing settings to JSON. A server function in the Next.js project repeats the forward pass in TypeScript, so no Python server is needed. 150 test cases check that the result matches PyTorch. The same model can also run in FastAPI with PyTorch, which I use locally for stored forecasts and retraining.
 
 **How does the frontend communicate with the backend?**
-The browser calls the REST API with `fetch` and gets JSON. The address comes from `NEXT_PUBLIC_API_URL`. CORS on the backend allows only the dashboard's address. Read requests are repeated while the free server wakes up.
+The browser calls a REST API with `fetch` and gets JSON. On Vercel the API is part of the same site, so no CORS is needed. If `NEXT_PUBLIC_API_URL` is set, the same pages call a FastAPI server instead. CORS on that server then allows only the dashboard's address.
 
 **What challenges occurred during development?**
 - A popular dataset had wrong labels because of stock splits.
@@ -184,6 +185,9 @@ Average error on new listings against the GMP and the median, coverage of the ra
 
 **30. What is the weakest part of your project?**
 The data. The older records have no confirmed original source, GMP time stamps cannot be fully proven, and financial ratios are missing. After the first look at the test results I also changed the category rule. It was justified by earlier years, but I name it because the test set was no longer completely untouched for that one metric.
+
+**Extra: Why not run PyTorch on Vercel?**
+A serverless function has a size limit, and PyTorch is far larger than this model needs. Two small layers are only multiplications, additions and ReLU, so I export the weights and calculate them directly. The cost is a second implementation, which I control with parity tests.
 
 ## Before the interview
 

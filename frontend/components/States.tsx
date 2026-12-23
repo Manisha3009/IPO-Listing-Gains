@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BUILT_IN_API } from "@/lib/api";
 import type { ApiError } from "@/lib/api";
 
 export function Loading({ what }: { what: string }) {
@@ -14,7 +15,7 @@ export function Loading({ what }: { what: string }) {
       <span className="spinner" aria-hidden="true" />
       <p>
         Loading {what}
-        {slow && (
+        {slow && !BUILT_IN_API && (
           <span className="state-more">
             The server sleeps when nobody uses it and needs about a minute to start.
           </span>

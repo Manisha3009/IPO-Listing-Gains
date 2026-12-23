@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(
-  /\/+$/,
-  "",
-);
+/**
+ * Address of the FastAPI backend. Empty means the API built into this site (app/api),
+ * which is the default on Vercel. Local development talks to FastAPI on port 8000.
+ */
+const DEFAULT_URL = process.env.NODE_ENV === "development" ? "http://localhost:8000" : "";
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_URL).replace(/\/+$/, "");
+export const BUILT_IN_API = API_URL === "";
 
 export interface FieldProblem {
   field: string;

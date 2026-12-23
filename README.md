@@ -1,11 +1,10 @@
 # IPO Listing Gains Prediction using PyTorch
 
-A full-stack machine learning project that forecasts how an Indian IPO will open on listing day. A PyTorch multi-task network predicts the listing gain in percent, a performance category and a calibrated range. A FastAPI backend serves it and a Next.js dashboard explains it.
+A full-stack machine learning project that forecasts how an Indian IPO will open on listing day. A PyTorch multi-task network predicts the listing gain in percent, a performance category and a calibrated range. A Next.js dashboard explains it. The live site runs completely on Vercel. A FastAPI backend with PostgreSQL offers the same API for local use or a separate server.
 
 ![Overview page](docs/screenshots/overview.png)
 
 **Live demo:** add your Vercel link here after deployment
-**API docs:** add your Render link here, ending in `/docs`
 
 > Educational project. It is not investment advice.
 
@@ -57,13 +56,15 @@ flowchart LR
         E --> F[Evaluation and calibration]
         F --> G[(Versioned artifacts)]
     end
-    subgraph Render
-        G --> H[FastAPI]
+    G -->|exported weights| K
+    subgraph Vercel [Live site on Vercel]
+        J[Next.js dashboard] <--> K[Built-in API]
+    end
+    subgraph Server [Local or own server]
+        G --> H[FastAPI and PyTorch]
         H <--> I[(PostgreSQL)]
     end
-    subgraph Vercel
-        J[Next.js dashboard] <--> H
-    end
+    J <-.->|optional| H
     U((User)) --> J
 ```
 
@@ -75,7 +76,7 @@ More detail: [docs/architecture.md](docs/architecture.md)
 |---|---|
 | Data | Pandas, NumPy, PyArrow, openpyxl |
 | Model | PyTorch, Scikit-learn (imputation and scaling statistics, baselines) |
-| API | FastAPI, Pydantic, Uvicorn |
+| API | Next.js route handlers on Vercel. FastAPI, Pydantic and Uvicorn for local or own servers |
 | Database | PostgreSQL in production, SQLite locally, SQLAlchemy 2 |
 | Dashboard | Next.js, React, TypeScript, Plotly |
 | Quality | Pytest, Ruff, ESLint, GitHub Actions, Docker |
@@ -84,7 +85,8 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 806 real mainboard IPOs listed from September 2006 to December 2026.
 
-- Third-party files are **downloaded by a script and not stored in this repository**, because most of them carry no licence for redistribution. Every file is pinned to a commit and checked with SHA-256.
+- The original third-party files are **downloaded by a script and not stored in this repository**. Every file is pinned to a commit and checked with SHA-256.
+- The records that the public pages display are stored in `frontend/lib/server/data/ipos.json`. Read [docs/data_sources.md](docs/data_sources.md) before you reuse them.
 - Follow-on offers, REITs, InvITs and records with impossible dates are removed by documented rules.
 - Verified GMP exists for 296 IPOs, all listed since 2023.
 - P/E, debt-to-equity, revenue growth and profit growth are **empty**, because no trustworthy source was found. The schema, form and code support them. They become model inputs automatically once training data contains at least 60 values.
@@ -142,7 +144,7 @@ Categories: Potential Loss (below 0%), Low Gain (0 to under 10%), Moderate Gain 
 2. Inputs that did not exist at the chosen moment are ignored and listed in the response.
 3. The stored preprocessing and the five networks produce the gain, category and range.
 4. Listing price = issue price × (1 + gain / 100).
-5. The forecast is saved with a timestamp and model version. No user identity is stored.
+5. With FastAPI, the forecast is saved with a timestamp and model version. The Vercel site stores nothing on a server.
 
 ![Forecast page](docs/screenshots/forecast.png)
 
@@ -207,13 +209,17 @@ Each run writes `artifacts/<version>/` with weights (`state_dict`), preprocessin
 ## Test
 
 ```bash
-pytest          # 105 tests: data, features, model, prediction, API, database, uploads
+pytest          # 107 tests: data, features, model, prediction, API, database, uploads, export
 ruff check .
+cd frontend
+npm test        # 12 tests: the built-in API must match PyTorch in 150 cases
 ```
 
 Set `TEST_DATABASE_URL` to run the database tests on PostgreSQL as well.
 
 ## API
+
+The built-in API on Vercel offers all `GET` addresses below plus `/api/predict` and `/api/data/upload`. Retraining and forecast history need FastAPI.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -258,7 +264,9 @@ GitHub Actions then runs the tests on PostgreSQL, builds the dashboard and build
 
 ## Deployment
 
-The backend goes to Render (`render.yaml`) and the dashboard to Vercel (root directory `frontend`). Both redeploy on every push to `main`. Step-by-step guide with checks and error fixes: [docs/deployment.md](docs/deployment.md)
+Import the repository in Vercel, set the root directory to `frontend` and deploy. No environment variable, database or second server is needed. Every push to `main` redeploys the site.
+
+Running the FastAPI backend on Render as well is optional. Steps, checks and error fixes for both: [docs/deployment.md](docs/deployment.md)
 
 ## Screenshots
 

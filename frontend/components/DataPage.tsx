@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { API_URL, ApiError, postFile } from "@/lib/api";
+import { API_URL, ApiError, BUILT_IN_API, postFile } from "@/lib/api";
 import type { UploadResult } from "@/lib/types";
 import { PageHead } from "./PageHead";
 import { Problem } from "./States";
 
-const MAX_MB = 5;
+const MAX_MB = BUILT_IN_API ? 4 : 5;
 const words = (name: string) => name.replaceAll("_", " ");
 
 export function DataPage() {
@@ -65,11 +65,38 @@ export function DataPage() {
         </div>
         <p className="small">
           The sample file contains synthetic companies. Your upload is checked only: it does not
-          change the public dataset or the model. The cleaned copy is deleted after about a day.
+          change the public dataset or the model.{" "}
+          {BUILT_IN_API
+            ? "Your file is not stored."
+            : "The cleaned copy is deleted after about a day."}
         </p>
       </form>
       {result && <Report result={result} />}
     </>
+  );
+}
+
+function DownloadCleaned({ result }: { result: UploadResult }) {
+  const { processed_csv: csv, file_name: name, upload_id: id } = result;
+  if (csv === undefined) {
+    return (
+      <a className="button" href={`${API_URL}/api/data/uploads/${id}/processed`}>
+        Download cleaned file
+      </a>
+    );
+  }
+  const save = () => {
+    const address = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = address;
+    link.download = `${name.replace(/\.[^.]+$/, "")}_processed.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(address), 1000);
+  };
+  return (
+    <button type="button" className="button" onClick={save}>
+      Download cleaned file
+    </button>
   );
 }
 
@@ -108,9 +135,7 @@ function Report({ result }: { result: UploadResult }) {
         </dl>
         {result.download_available && (
           <div className="actions">
-            <a className="button" href={`${API_URL}/api/data/uploads/${result.upload_id}/processed`}>
-              Download cleaned file
-            </a>
+            <DownloadCleaned result={result} />
           </div>
         )}
       </section>

@@ -20,7 +20,9 @@ Data credits: PaisaTools (https://paisatools.co.in/ipo/gmp-accuracy), gmptoday.i
 
 ## Why the files are not in this repository
 
-"No licence stated" means that the authors have not given permission to redistribute. The files are therefore ignored by Git and downloaded when needed. Use the project for learning and as a portfolio piece. **Get permission or a licensed data feed before any commercial use.**
+"No licence stated" means that the authors have not given permission to redistribute. The original files are therefore ignored by Git and downloaded when needed. Use the project for learning and as a portfolio piece. **Get permission or a licensed data feed before any commercial use.**
+
+One exception: the live site needs its records at hand, so `frontend/lib/server/data/ipos.json` contains the facts that the public pages display (company, dates, prices, subscription, GMP). These are published facts from exchanges and trackers, merged and corrected by this project. If a source owner objects, or if you prefer a repository without them, make the repository private. Vercel can deploy private repositories too.
 
 ## How the dataset is built
 

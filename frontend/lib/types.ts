@@ -268,4 +268,6 @@ export interface UploadResult {
   columns: string[];
   preview: Record<string, string | number | boolean | null>[];
   download_available: boolean;
+  /** Sent by the built-in API, which does not store files. */
+  processed_csv?: string;
 }

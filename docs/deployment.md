@@ -1,8 +1,11 @@
 # Deployment
 
-Order: GitHub, then the database, then Render, then Vercel, then connect the two.
+| Option | You need | You get |
+|---|---|---|
+| **A. Vercel only (recommended)** | GitHub, Vercel | Complete dashboard with forecasts. No sleeping server |
+| B. Vercel and Render | GitHub, Vercel, Render, a database | Also FastAPI documentation, stored forecasts and retraining |
 
-## 1. GitHub
+# First: GitHub
 
 Create an **empty** repository (no README, no licence file). In the project folder:
 
@@ -17,6 +20,38 @@ git push -u origin main
 ```
 
 Before the commit, check that `git status` does not list `.env`, `.venv`, `datasets/raw/*.csv`, `node_modules` or `*.db`. After the push, the Actions tab must show three green jobs.
+
+# Option A: Vercel only
+
+1. Sign in at vercel.com with GitHub.
+2. Create a new project and import the repository.
+3. Set **Root Directory** to `frontend`. The framework is detected as Next.js.
+4. Add **no** environment variables.
+5. Deploy.
+
+The model runs inside the site. Check these addresses:
+
+- [ ] `https://YOUR-SITE.vercel.app/health` shows `"status":"ok"` and the model version
+- [ ] The overview shows 806 IPOs
+- [ ] "Fill in example values" and "Forecast listing price" give about ₹292
+
+**Differences to option B:** forecasts are not stored on a server ("Save for comparison" keeps them in the browser), uploads are limited to 4 MB, and retraining happens on your computer.
+
+## Release a new model
+
+```bash
+python scripts/prepare_data.py
+python scripts/train_model.py --version v1.1.0
+python scripts/export_vercel.py
+pytest
+git add artifacts frontend
+git commit -m "Release model v1.1.0"
+git push
+```
+
+If you forget `export_vercel.py`, a test fails and names the missing step.
+
+# Option B: FastAPI on Render as well
 
 ## 2. Database
 
@@ -72,16 +107,7 @@ In Render, set `CORS_ORIGINS` to the Vercel address, for example `https://your-a
 
 Every push to `main` triggers Render and Vercel. After changing `NEXT_PUBLIC_API_URL`, redeploy on Vercel, because the value is built into the site.
 
-To release a new model:
-
-```bash
-python scripts/prepare_data.py
-python scripts/train_model.py --version v1.1.0
-pytest
-git add artifacts
-git commit -m "Release model v1.1.0"
-git push
-```
+New models are released as described in option A.
 
 To go back, set the version in `artifacts/active.json` to the old one and push.
 
@@ -89,7 +115,7 @@ To go back, set the version in `artifacts/active.json` to the old one and push.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| "The forecast server cannot be reached" in the dashboard | Wrong API address or CORS | Compare `NEXT_PUBLIC_API_URL` and `CORS_ORIGINS` with the real addresses, without a final slash |
+| "The forecast server cannot be reached" in the dashboard | Wrong API address or CORS | Without Render, delete `NEXT_PUBLIC_API_URL` in Vercel and redeploy. With Render, compare `NEXT_PUBLIC_API_URL` and `CORS_ORIGINS` with the real addresses, without a final slash |
 | First request is very slow | Free server was asleep | Wait about a minute |
 | Render: "Ran out of memory" | 512 MB exceeded | Check that the build uses the CPU version of PyTorch. If it still happens, choose a larger instance |
 | Build stops with "Checksum mismatch" | A source file changed upstream | See `docs/data_sources.md` |
