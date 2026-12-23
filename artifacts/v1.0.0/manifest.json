@@ -1,0 +1,435 @@
+{
+  "version": "v1.0.0",
+  "created_at": "2026-12-23T00:59:28+00:00",
+  "data_label": "real",
+  "dataset_rows": 806,
+  "dataset_fingerprint": "3c719c8d08c97fe9",
+  "torch_version": "2.16.0+cu132",
+  "categories": [
+    "Potential Loss",
+    "Low Gain",
+    "Moderate Gain",
+    "Strong Gain"
+  ],
+  "category_bounds": [
+    0.0,
+    10.0,
+    25.0
+  ],
+  "config": {
+    "hidden_sizes": [
+      32,
+      16
+    ],
+    "dropout": 0.5,
+    "learning_rate": 0.003,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "max_epochs": 300,
+    "patience": 35,
+    "lr_patience": 12,
+    "lr_factor": 0.5,
+    "huber_delta": 1.0,
+    "classification_weight": 0.5,
+    "recency_half_life_years": 3.0,
+    "grad_clip": 2.0,
+    "ensemble_size": 5,
+    "seed": 42,
+    "min_feature_coverage": 60,
+    "interval_level": 0.8,
+    "split": {
+      "train_end": "2024-12-31",
+      "val_end": "2025-12-31"
+    }
+  },
+  "features": {
+    "pre_subscription": [
+      {
+        "name": "log_issue_price",
+        "group": "Issue terms",
+        "formula": "ln(issue_price)",
+        "description": "Issue price on a log scale, because prices run from \u20b910 to over \u20b92,000.",
+        "inputs": [
+          "issue_price"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "log_issue_size",
+        "group": "Issue terms",
+        "formula": "ln(issue_size_cr)",
+        "description": "Issue size on a log scale. Very large issues tend to list closer to their price.",
+        "inputs": [
+          "issue_size_cr"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "valuation_score",
+        "group": "Valuation",
+        "formula": "sign(pe) \u00d7 ln(1 + |pe|)",
+        "description": "Price-to-earnings on a signed log scale, so loss-making issuers stay usable.",
+        "inputs": [
+          "pe_ratio"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "leverage_score",
+        "group": "Company financials",
+        "formula": "ln(1 + max(debt_to_equity, 0))",
+        "description": "Balance-sheet leverage with extreme ratios compressed.",
+        "inputs": [
+          "debt_to_equity"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "revenue_growth_score",
+        "group": "Company financials",
+        "formula": "tanh(revenue_growth / 50)",
+        "description": "Revenue growth squeezed to the range -1 to 1.",
+        "inputs": [
+          "revenue_growth"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "profitability_score",
+        "group": "Company financials",
+        "formula": "tanh(profit_growth / 50)",
+        "description": "Profit growth squeezed to the range -1 to 1.",
+        "inputs": [
+          "profit_growth"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "market_momentum",
+        "group": "Market",
+        "formula": "index % change over the previous 30 days",
+        "description": "Nifty 50 momentum known at the prediction time.",
+        "inputs": [
+          "market_index_performance"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "market_sentiment_score",
+        "group": "Market",
+        "formula": "Bearish = -1, Neutral = 0, Bullish = 1",
+        "description": "Market sentiment as an ordered score.",
+        "inputs": [
+          "market_sentiment"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "recent_ipo_gain",
+        "group": "Market",
+        "formula": "shrunken mean gain of IPOs listed in the previous 90 days",
+        "description": "How well other IPOs have been listing lately. Only earlier listings are used.",
+        "inputs": [
+          "history"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "sector_recent_gain",
+        "group": "Sector",
+        "formula": "shrunken mean gain of the last 10 listings in the sector",
+        "description": "Recent listing performance of the same sector. Only earlier listings are used.",
+        "inputs": [
+          "sector",
+          "history"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      }
+    ],
+    "post_subscription": [
+      {
+        "name": "log_issue_price",
+        "group": "Issue terms",
+        "formula": "ln(issue_price)",
+        "description": "Issue price on a log scale, because prices run from \u20b910 to over \u20b92,000.",
+        "inputs": [
+          "issue_price"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "log_issue_size",
+        "group": "Issue terms",
+        "formula": "ln(issue_size_cr)",
+        "description": "Issue size on a log scale. Very large issues tend to list closer to their price.",
+        "inputs": [
+          "issue_size_cr"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "valuation_score",
+        "group": "Valuation",
+        "formula": "sign(pe) \u00d7 ln(1 + |pe|)",
+        "description": "Price-to-earnings on a signed log scale, so loss-making issuers stay usable.",
+        "inputs": [
+          "pe_ratio"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "leverage_score",
+        "group": "Company financials",
+        "formula": "ln(1 + max(debt_to_equity, 0))",
+        "description": "Balance-sheet leverage with extreme ratios compressed.",
+        "inputs": [
+          "debt_to_equity"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "revenue_growth_score",
+        "group": "Company financials",
+        "formula": "tanh(revenue_growth / 50)",
+        "description": "Revenue growth squeezed to the range -1 to 1.",
+        "inputs": [
+          "revenue_growth"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "profitability_score",
+        "group": "Company financials",
+        "formula": "tanh(profit_growth / 50)",
+        "description": "Profit growth squeezed to the range -1 to 1.",
+        "inputs": [
+          "profit_growth"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "market_momentum",
+        "group": "Market",
+        "formula": "index % change over the previous 30 days",
+        "description": "Nifty 50 momentum known at the prediction time.",
+        "inputs": [
+          "market_index_performance"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "market_sentiment_score",
+        "group": "Market",
+        "formula": "Bearish = -1, Neutral = 0, Bullish = 1",
+        "description": "Market sentiment as an ordered score.",
+        "inputs": [
+          "market_sentiment"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "recent_ipo_gain",
+        "group": "Market",
+        "formula": "shrunken mean gain of IPOs listed in the previous 90 days",
+        "description": "How well other IPOs have been listing lately. Only earlier listings are used.",
+        "inputs": [
+          "history"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "sector_recent_gain",
+        "group": "Sector",
+        "formula": "shrunken mean gain of the last 10 listings in the sector",
+        "description": "Recent listing performance of the same sector. Only earlier listings are used.",
+        "inputs": [
+          "sector",
+          "history"
+        ],
+        "scenarios": [
+          "pre_subscription",
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "gmp_score",
+        "group": "Grey market",
+        "formula": "asinh((100 \u00d7 gmp / issue_price) / 20)",
+        "description": "GMP as a percentage of the issue price, on the same compressed scale as the target. When no GMP is given, the level implied by subscription demand is used.",
+        "inputs": [
+          "gmp",
+          "issue_price"
+        ],
+        "scenarios": [
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "gmp_available",
+        "group": "Grey market",
+        "formula": "1 if a GMP quote exists, otherwise 0",
+        "description": "Tells the network whether the GMP score is observed or implied.",
+        "inputs": [
+          "gmp"
+        ],
+        "scenarios": [
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "qib_demand",
+        "group": "Subscription",
+        "formula": "ln(1 + qib_subscription)",
+        "description": "Institutional (QIB) demand on a log scale.",
+        "inputs": [
+          "qib_subscription"
+        ],
+        "scenarios": [
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "nii_demand",
+        "group": "Subscription",
+        "formula": "ln(1 + nii_subscription)",
+        "description": "Non-institutional (NII or HNI) demand on a log scale.",
+        "inputs": [
+          "nii_subscription"
+        ],
+        "scenarios": [
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "retail_demand_score",
+        "group": "Subscription",
+        "formula": "ln(1 + retail_subscription)",
+        "description": "Retail demand on a log scale.",
+        "inputs": [
+          "retail_subscription"
+        ],
+        "scenarios": [
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "institutional_demand_score",
+        "group": "Subscription",
+        "formula": "(0.50 \u00d7 qib_demand + 0.15 \u00d7 nii_demand) / 0.65",
+        "description": "Combined demand of the two non-retail categories.",
+        "inputs": [
+          "qib_subscription",
+          "nii_subscription"
+        ],
+        "scenarios": [
+          "post_subscription"
+        ]
+      },
+      {
+        "name": "subscription_demand_score",
+        "group": "Subscription",
+        "formula": "0.50 \u00d7 qib_demand + 0.15 \u00d7 nii_demand + 0.35 \u00d7 retail_demand_score",
+        "description": "Overall demand, weighted by the usual SEBI reservation of the issue.",
+        "inputs": [
+          "qib_subscription",
+          "nii_subscription",
+          "retail_subscription"
+        ],
+        "scenarios": [
+          "post_subscription"
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "pre_subscription": {
+      "test_mae": 16.665754319941446,
+      "test_rmse": 23.524152521265595,
+      "test_r2": 0.02221503553541848,
+      "test_accuracy": 0.22448979591836735,
+      "test_f1_macro": 0.10412486064659977,
+      "interval_coverage": 0.8061224489795918,
+      "validation_mae": 14.683385685716383,
+      "parameters_per_network": 1330,
+      "inputs_after_encoding": 20
+    },
+    "post_subscription": {
+      "test_mae": 9.76911713601855,
+      "test_rmse": 15.015510063628653,
+      "test_r2": 0.601621804142205,
+      "test_accuracy": 0.5612244897959183,
+      "test_f1_macro": 0.5506158122683547,
+      "interval_coverage": 0.8061224489795918,
+      "validation_mae": 8.378068802342801,
+      "parameters_per_network": 1650,
+      "inputs_after_encoding": 30
+    }
+  },
+  "files": {
+    "post_subscription/bundle.json": "63b06604bcdb082feac30a99839eff75a84776cc64dab22ad6880ff1538a9835",
+    "post_subscription/history.json": "49b7a7331d31eef7331a730156c3dd6a7de10c81ef17c8dbe0d073fe7330d09e",
+    "post_subscription/metrics.json": "ff0194f499c5c4dd80dd3bda1366ed4ab634823d4bfbbdd8357131b79a330116",
+    "post_subscription/model.pt": "a69714dade9f07d15658cc491711ada0f57792837d07b7fe6ffb287b54fd4358",
+    "pre_subscription/bundle.json": "1e1d9eba886f708f188c55293ce5b4da43df827ab74379c584f76294192c34ac",
+    "pre_subscription/history.json": "9476604f8f621a5346ba11f1f364e8bf9b952e74c353aec1cc892c26ac38a498",
+    "pre_subscription/metrics.json": "b6667c7f9448314e721ddfc4f1fb202d6db48045e72638396354057f61ad19e1",
+    "pre_subscription/model.pt": "6d87339e0a0dfc0b9c297fea3f2fc6c29d8ca3698e58dee66fe7de342d1eb030"
+  }
+}

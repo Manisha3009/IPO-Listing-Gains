@@ -1,0 +1,74 @@
+{
+  "moneycontrol_mirror": {
+    "rows_in_file": 319,
+    "rows_matched": 243,
+    "wrong_by_more_than_5_points": 41,
+    "wrong_by_more_than_30_points": 28,
+    "examples": [
+      {
+        "company_name": "Salasar Techno Engineering Ltd.",
+        "file_says": -74.81,
+        "exchange_close_says": 143.06
+      },
+      {
+        "company_name": "Fineotex Chemical Ltd.",
+        "file_says": -79.87,
+        "exchange_close_says": 101.29
+      },
+      {
+        "company_name": "Inventure Growth & Securities Ltd.",
+        "file_says": -95.56,
+        "exchange_close_says": 76.71
+      },
+      {
+        "company_name": "Prakash Steelage Ltd.",
+        "file_says": -82.91,
+        "exchange_close_says": 68.5
+      },
+      {
+        "company_name": "Jubilant Foodworks Ltd.",
+        "file_says": -84.21,
+        "exchange_close_says": 58.0
+      },
+      {
+        "company_name": "Gravita India Ltd.",
+        "file_says": -66.34,
+        "exchange_close_says": 67.76
+      },
+      {
+        "company_name": "Dixon Technologies (India) Ltd.",
+        "file_says": -67.24,
+        "exchange_close_says": 63.73
+      },
+      {
+        "company_name": "Man Infraconstruction Ltd.",
+        "file_says": -81.58,
+        "exchange_close_says": 38.83
+      }
+    ]
+  },
+  "gmp_fundamentals_mirror": {
+    "share_of_issue_sizes_that_match_by_year": {
+      "2022": 0.083,
+      "2023": 0.982,
+      "2024": 0.955,
+      "2025": 1.0,
+      "2026": 1.0
+    },
+    "rows_where_gmp_rupees_and_percent_disagree_by_year": {
+      "2022": 0,
+      "2023": 0,
+      "2024": 77,
+      "2025": 2,
+      "2026": 1
+    },
+    "pe_given_for_loss_making_companies": {
+      "SwiggyIPO": 34.41,
+      "DelhiveryIPO": 32.86
+    }
+  },
+  "independent_listing_price_check": {
+    "ipos_compared": 178,
+    "listing_prices_within_2_percent": 0.91
+  }
+}

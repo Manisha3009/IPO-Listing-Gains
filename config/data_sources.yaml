@@ -1,0 +1,94 @@
+# Every external file is pinned to a commit SHA and verified by SHA-256.
+# Raw files are downloaded on demand and are NOT committed (see docs/data_sources.md).
+base_url: https://raw.githubusercontent.com
+sources:
+  - id: ipo_master_2006_2025
+    repo: Harshit-2118/IPO-Analysis
+    commit: 45a125d128f3c3d37ed651697eaeb655d55e8f0a
+    path: OUTPUT/IPO_MASTER_DATABASE.csv
+    file: ipo_master_2006_2025.csv
+    licence: No licence stated in the upstream repository. Local use only, not redistributed.
+    used_for: Issue price, issue size, subscription multiples, listing open and close prices
+  - id: nse_features_2026_a
+    repo: Harshit-2118/IPO-Analysis
+    commit: 45a125d128f3c3d37ed651697eaeb655d55e8f0a
+    path: data/coverage_2026/features.csv
+    file: nse_features_2026_a.csv
+    licence: No licence stated. Values were extracted upstream from official NSE allotment notices.
+    used_for: 2026 IPO inputs with NSE source links
+  - id: nse_outcomes_2026_a
+    repo: Harshit-2118/IPO-Analysis
+    commit: 45a125d128f3c3d37ed651697eaeb655d55e8f0a
+    path: data/coverage_2026/outcomes.csv
+    file: nse_outcomes_2026_a.csv
+    licence: No licence stated. Values were extracted upstream from official NSE bhavcopies.
+    used_for: 2026 listing prices with NSE source links
+  - id: nse_features_2026_b
+    repo: Harshit-2118/IPO-Analysis
+    commit: 45a125d128f3c3d37ed651697eaeb655d55e8f0a
+    path: data/evaluation_2026/features.csv
+    file: nse_features_2026_b.csv
+    licence: Same as nse_features_2026_a
+    used_for: 2026 IPO inputs with NSE source links
+  - id: nse_outcomes_2026_b
+    repo: Harshit-2118/IPO-Analysis
+    commit: 45a125d128f3c3d37ed651697eaeb655d55e8f0a
+    path: data/evaluation_2026/outcomes.csv
+    file: nse_outcomes_2026_b.csv
+    licence: Same as nse_outcomes_2026_a
+    used_for: 2026 listing prices with NSE source links
+  - id: gmp_fundamentals_2022_2026
+    repo: abhnxvj/ipo-listing-gain-predictor
+    commit: 17e2e9e7bcb6a7abd0802d1c08477f38669cd1bc
+    path: data/raw/ipo_data.csv
+    file: gmp_fundamentals_2022_2026.csv
+    licence: No licence stated. Local use only, not redistributed.
+    used_for: >-
+      GMP percentage as a third-choice source, only for rows that pass a trust test.
+      Its P/E, debt-to-equity, fresh issue and OFS columns are rejected (docs/data_audit.md).
+  - id: nse_issue_register
+    repo: GrivaRadadiya/indian_ipo_market_analysis
+    commit: 6ba0c4e601c0bdb25b9269760a50bc4389d9d983
+    path: Indian_IPO_Dataset/IPO_2017_2026_Cleaned_Dataset.csv
+    file: nse_issue_register.csv
+    licence: No licence stated. Export of the public NSE past-issues register.
+    used_for: Trading symbol and issue closing date
+  - id: nifty_50
+    repo: aswinv90/indian-market-historical-data
+    commit: e20481e71031c420828c2bfbcea2fb36093ce7de
+    path: data/INDICES/NIFTY_50.parquet
+    file: nifty_50.parquet
+    licence: Non-commercial research and personal use, attribution required
+    used_for: Market index performance before each issue
+    allow_head_fallback: true   # history rows never change, new days are ignored
+  - id: sensex
+    repo: aswinv90/indian-market-historical-data
+    commit: e20481e71031c420828c2bfbcea2fb36093ce7de
+    path: data/INDICES/SENSEX.parquet
+    file: sensex.parquet
+    licence: Non-commercial research and personal use, attribution required
+    used_for: Index performance before the Nifty file starts (September 2007)
+    allow_head_fallback: true
+  - id: paisatools_gmp
+    repo: nils44344/india-ipo-gmp-accuracy
+    commit: 0db86be59ffee50cfea3bdb1bcca35f15aadc144
+    path: data/gmp_vs_listing.csv
+    file: paisatools_gmp.csv
+    licence: CC BY 4.0, credit PaisaTools (https://paisatools.co.in/ipo/gmp-accuracy)
+    used_for: GMP captured live before listing (first-choice source)
+  - id: gmptoday_accuracy
+    repo: Spectrumz00/india-ipo-gmp-data
+    commit: a2119795e7c904b25e602effb8af03f3a81a304a
+    path: data/accuracy.csv
+    file: gmptoday_accuracy.csv
+    licence: CC BY 4.0, credit gmptoday.in
+    used_for: Final GMP before listing (second-choice source), listing price cross-check
+  # --- audit only: never used for training -------------------------------------
+  - id: moneycontrol_mirror
+    repo: AgentAhmed/Predicting-Listing-Gains-in-the-Indian-IPO-Market
+    commit: 896328fd113dc29fb857b0b57f2800a9920f786e
+    path: Indian_IPO_Market_Data.csv
+    file: moneycontrol_mirror.csv
+    licence: Mirror repository is MIT licensed. Original data from Moneycontrol.
+    used_for: Label audit only (docs/data_audit.md)
+    audit_only: true

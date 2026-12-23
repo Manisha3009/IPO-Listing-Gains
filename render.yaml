@@ -1,0 +1,28 @@
+# Render Blueprint for the FastAPI backend. In Render: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: ipo-listing-gains-api
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: >-
+      pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu &&
+      pip install -r requirements.txt &&
+      python scripts/prepare_data.py
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: ENVIRONMENT
+        value: production
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: DATABASE_URL # PostgreSQL connection string. Empty means a temporary SQLite file.
+        sync: false
+      - key: CORS_ORIGINS # The address of the Vercel site, for example https://your-app.vercel.app
+        sync: false

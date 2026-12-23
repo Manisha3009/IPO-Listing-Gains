@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.venv
+venv
+frontend
+notebooks
+docs
+tests
+**/__pycache__
+*.db
+datasets/raw/*
+datasets/processed/*

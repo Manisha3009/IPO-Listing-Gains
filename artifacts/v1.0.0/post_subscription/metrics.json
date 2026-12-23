@@ -1,0 +1,1215 @@
+{
+ "version": "v1.0.0",
+ "scenario": "post_subscription",
+ "data_label": "real",
+ "split": {
+  "train": {
+   "rows": 611,
+   "first_open_date": "2006-08-24",
+   "last_open_date": "2024-12-23",
+   "average_gain": 20.3,
+   "median_gain": 8.57,
+   "rows_with_gmp": 142
+  },
+  "validation": {
+   "rows": 96,
+   "first_open_date": "2025-01-06",
+   "last_open_date": "2025-12-03",
+   "average_gain": 9.02,
+   "median_gain": 4.38,
+   "rows_with_gmp": 93
+  },
+  "test": {
+   "rows": 98,
+   "first_open_date": "2026-01-09",
+   "last_open_date": "2026-11-26",
+   "average_gain": 15.12,
+   "median_gain": 8.0,
+   "rows_with_gmp": 60
+  }
+ },
+ "test": {
+  "rows": 98,
+  "regression": {
+   "mae": 9.76911713601855,
+   "mse": 225.46554247093334,
+   "rmse": 15.015510063628653,
+   "r2": 0.601621804142205,
+   "median_absolute_error": 5.636625666353753,
+   "direction_accuracy": 0.7959183673469388
+  },
+  "classification": {
+   "accuracy": 0.5612244897959183,
+   "precision_macro": 0.5499242424242424,
+   "recall_macro": 0.5813937016454179,
+   "f1_macro": 0.5506158122683547,
+   "within_one_category": 0.9285714285714286,
+   "per_class": [
+    {
+     "category": "Potential Loss",
+     "precision": 0.48,
+     "recall": 0.631578947368421,
+     "f1": 0.5454545454545454,
+     "support": 19
+    },
+    {
+     "category": "Low Gain",
+     "precision": 0.5833333333333334,
+     "recall": 0.4,
+     "f1": 0.4745762711864407,
+     "support": 35
+    },
+    {
+     "category": "Moderate Gain",
+     "precision": 0.5,
+     "recall": 0.38095238095238093,
+     "f1": 0.4324324324324324,
+     "support": 21
+    },
+    {
+     "category": "Strong Gain",
+     "precision": 0.6363636363636364,
+     "recall": 0.9130434782608695,
+     "f1": 0.75,
+     "support": 23
+    }
+   ],
+   "confusion_matrix": [
+    [
+     12,
+     6,
+     0,
+     1
+    ],
+    [
+     11,
+     14,
+     6,
+     4
+    ],
+    [
+     2,
+     4,
+     8,
+     7
+    ],
+    [
+     0,
+     0,
+     2,
+     21
+    ]
+   ],
+   "labels": [
+    "Potential Loss",
+    "Low Gain",
+    "Moderate Gain",
+    "Strong Gain"
+   ]
+  },
+  "interval": {
+   "target_coverage": 0.8,
+   "coverage": 0.8061224489795918,
+   "mean_width": 34.09328632108799
+  },
+  "regression_with_gmp": {
+   "rows": 60,
+   "mae": 7.28566187121992,
+   "mse": 98.12843109553158,
+   "rmse": 9.905979562644553,
+   "r2": 0.8224043759442188,
+   "median_absolute_error": 5.333808662597626,
+   "direction_accuracy": 0.8166666666666667
+  },
+  "regression_without_gmp": {
+   "rows": 38,
+   "mae": 13.690362290963755,
+   "mse": 426.52413937946255,
+   "rmse": 20.65246085529428,
+   "r2": 0.2726607938176754,
+   "median_absolute_error": 5.772276849240573,
+   "direction_accuracy": 0.7631578947368421
+  }
+ },
+ "validation": {
+  "rows": 96,
+  "regression": {
+   "mae": 8.378068802342801,
+   "mse": 155.5298209056357,
+   "rmse": 12.471159565398708,
+   "r2": 0.49520846711304367,
+   "median_absolute_error": 5.79328900530402,
+   "direction_accuracy": 0.7291666666666666
+  },
+  "classification": {
+   "accuracy": 0.53125,
+   "precision_macro": 0.5659722222222222,
+   "recall_macro": 0.5664502164502165,
+   "f1_macro": 0.5596246707638279,
+   "within_one_category": 0.9583333333333334,
+   "per_class": [
+    {
+     "category": "Potential Loss",
+     "precision": 0.3888888888888889,
+     "recall": 0.3181818181818182,
+     "f1": 0.35000000000000003,
+     "support": 22
+    },
+    {
+     "category": "Low Gain",
+     "precision": 0.4375,
+     "recall": 0.4,
+     "f1": 0.41791044776119407,
+     "support": 35
+    },
+    {
+     "category": "Moderate Gain",
+     "precision": 0.5,
+     "recall": 0.7142857142857143,
+     "f1": 0.588235294117647,
+     "support": 21
+    },
+    {
+     "category": "Strong Gain",
+     "precision": 0.9375,
+     "recall": 0.8333333333333334,
+     "f1": 0.8823529411764706,
+     "support": 18
+    }
+   ],
+   "confusion_matrix": [
+    [
+     7,
+     12,
+     3,
+     0
+    ],
+    [
+     11,
+     14,
+     10,
+     0
+    ],
+    [
+     0,
+     5,
+     15,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     15
+    ]
+   ],
+   "labels": [
+    "Potential Loss",
+    "Low Gain",
+    "Moderate Gain",
+    "Strong Gain"
+   ]
+  },
+  "interval": {
+   "target_coverage": 0.8,
+   "coverage": 0.8125,
+   "mean_width": 27.6990809331537
+  },
+  "regression_with_gmp": {
+   "rows": 93,
+   "mae": 8.561164889028673,
+   "mse": 160.3046804425801,
+   "rmse": 12.661148464597519,
+   "r2": 0.49302474945442165,
+   "median_absolute_error": 6.321311989568221,
+   "direction_accuracy": 0.7419354838709677
+  },
+  "regression_without_gmp": {
+   "rows": 3,
+   "mae": 2.7020901150807877,
+   "mse": 7.509175260358343,
+   "rmse": 2.740287441192683,
+   "r2": 0.2860326055909319,
+   "median_absolute_error": 2.5114933679120623,
+   "direction_accuracy": 0.3333333333333333
+  }
+ },
+ "baselines": {
+  "regression": {
+   "Training median": {
+    "mae": 16.303431632653062,
+    "mse": 608.7839593715305,
+    "rmse": 24.6735477662117,
+    "r2": -0.07566882612611003,
+    "median_absolute_error": 9.727049999999998,
+    "direction_accuracy": 0.8061224489795918
+   },
+   "GMP anchor alone": {
+    "mae": 9.6163440114643,
+    "mse": 201.41966036894095,
+    "rmse": 14.192239441643483,
+    "r2": 0.6441088069215141,
+    "median_absolute_error": 5.2604580710240505,
+    "direction_accuracy": 0.8163265306122449
+   },
+   "Ridge regression": {
+    "mae": 11.623177937112903,
+    "mse": 275.21604736705416,
+    "rmse": 16.589636746085013,
+    "r2": 0.5137169466357143,
+    "median_absolute_error": 7.9134957717776295,
+    "direction_accuracy": 0.7959183673469388
+   },
+   "Random forest": {
+    "mae": 11.649921903465462,
+    "mse": 313.1997578442124,
+    "rmse": 17.69745060296009,
+    "r2": 0.4466030014800998,
+    "median_absolute_error": 6.674518456078911,
+    "direction_accuracy": 0.826530612244898
+   }
+  },
+  "classification": {
+   "Most common category": {
+    "accuracy": 0.23469387755102042,
+    "precision_macro": 0.058673469387755105,
+    "recall_macro": 0.25,
+    "f1_macro": 0.0950413223140496
+   },
+   "Logistic regression": {
+    "accuracy": 0.5306122448979592,
+    "precision_macro": 0.3959257206208426,
+    "recall_macro": 0.4932330827067669,
+    "f1_macro": 0.4197317740668475
+   },
+   "Random forest": {
+    "accuracy": 0.5612244897959183,
+    "precision_macro": 0.5493903026797764,
+    "recall_macro": 0.5635665250081725,
+    "f1_macro": 0.5348280280368565
+   },
+   "GMP anchor alone": {
+    "accuracy": 0.5918367346938775,
+    "precision_macro": 0.582354797979798,
+    "recall_macro": 0.5654789146779994,
+    "f1_macro": 0.5517406692406692
+   }
+  }
+ },
+ "permutation_importance": [
+  {
+   "input": "Issue price",
+   "mae_increase": 8.258672684196652,
+   "std": 1.2012983967131725
+  },
+  {
+   "input": "Grey market premium",
+   "mae_increase": 7.770131729594557,
+   "std": 1.312583717876086
+  },
+  {
+   "input": "All subscription inputs",
+   "mae_increase": 6.158836965711203,
+   "std": 1.001747631135516
+  },
+  {
+   "input": "QIB subscription",
+   "mae_increase": 2.6850604177982498,
+   "std": 0.7863672746350577
+  },
+  {
+   "input": "Retail subscription",
+   "mae_increase": 0.7755282876953733,
+   "std": 0.5953761849397663
+  },
+  {
+   "input": "NII subscription",
+   "mae_increase": 0.3504632806509512,
+   "std": 0.14918332088996286
+  },
+  {
+   "input": "Sector",
+   "mae_increase": 0.0785980055839668,
+   "std": 0.15394626399627373
+  },
+  {
+   "input": "Market index and sentiment",
+   "mae_increase": 0.07717474894658936,
+   "std": 0.06442043728140759
+  },
+  {
+   "input": "Issue size",
+   "mae_increase": 0.011550954428424612,
+   "std": 0.09880265607520795
+  }
+ ],
+ "walk_forward": [
+  {
+   "year": 2018,
+   "ipos": 24,
+   "mae": 11.23116931929376,
+   "r2": 0.5351888794570279,
+   "median_baseline_mae": 16.128270833333332,
+   "average_gain": 5.181341666666667,
+   "gmp_known_in_training": 0
+  },
+  {
+   "year": 2019,
+   "ipos": 16,
+   "mae": 9.995992479168695,
+   "r2": 0.6610365869505059,
+   "median_baseline_mae": 19.96034375,
+   "average_gain": 15.573393750000001,
+   "gmp_known_in_training": 0
+  },
+  {
+   "year": 2020,
+   "ipos": 15,
+   "mae": 29.5707424962156,
+   "r2": 0.2099873027800242,
+   "median_baseline_mae": 44.97558333333333,
+   "average_gain": 42.90636666666666,
+   "gmp_known_in_training": 0
+  },
+  {
+   "year": 2021,
+   "ipos": 63,
+   "mae": 24.281943032754963,
+   "r2": 0.3045135244948378,
+   "median_baseline_mae": 34.04673888888889,
+   "average_gain": 31.04544761904762,
+   "gmp_known_in_training": 0
+  },
+  {
+   "year": 2022,
+   "ipos": 40,
+   "mae": 8.293891554587887,
+   "r2": 0.5472165420338335,
+   "median_baseline_mae": 12.1169025,
+   "average_gain": 9.909782499999999,
+   "gmp_known_in_training": 0
+  },
+  {
+   "year": 2023,
+   "ipos": 57,
+   "mae": 16.39403831571111,
+   "r2": 0.4674722033497696,
+   "median_baseline_mae": 25.46555,
+   "average_gain": 26.43104561403509,
+   "gmp_known_in_training": 0
+  },
+  {
+   "year": 2024,
+   "ipos": 91,
+   "mae": 21.08147057945077,
+   "r2": 0.3695126834498663,
+   "median_baseline_mae": 27.82170989010989,
+   "average_gain": 28.738154945054948,
+   "gmp_known_in_training": 0
+  },
+  {
+   "year": 2025,
+   "ipos": 96,
+   "mae": 8.528477781968704,
+   "r2": 0.47401897406319204,
+   "median_baseline_mae": 12.854392708333334,
+   "average_gain": 9.023788541666667,
+   "gmp_known_in_training": 56
+  },
+  {
+   "year": 2026,
+   "ipos": 98,
+   "mae": 9.587258577284494,
+   "r2": 0.6112450371472475,
+   "median_baseline_mae": 16.303431632653062,
+   "average_gain": 15.11551326530612,
+   "gmp_known_in_training": 142
+  }
+ ],
+ "test_predictions": [
+  {
+   "company_name": "Bharat Coking Coal Limited",
+   "listing_date": "2026-01-19",
+   "actual": 95.65,
+   "predicted": 81.07,
+   "low": 46.25,
+   "high": 139.43
+  },
+  {
+   "company_name": "Amagi Media Labs Limited",
+   "listing_date": "2026-01-21",
+   "actual": -11.91,
+   "predicted": 1.02,
+   "low": -9.43,
+   "high": 11.74
+  },
+  {
+   "company_name": "Shadowfax Technologies Limited",
+   "listing_date": "2026-01-28",
+   "actual": -9.19,
+   "predicted": -7.44,
+   "low": -18.42,
+   "high": 1.93
+  },
+  {
+   "company_name": "Aye Finance Limited",
+   "listing_date": "2026-02-16",
+   "actual": 0.0,
+   "predicted": 0.43,
+   "low": -8.82,
+   "high": 9.76
+  },
+  {
+   "company_name": "Fractal Analytics Limited",
+   "listing_date": "2026-02-16",
+   "actual": -2.67,
+   "predicted": -0.54,
+   "low": -10.39,
+   "high": 9.19
+  },
+  {
+   "company_name": "Gaudium IVF and Women Health Limited",
+   "listing_date": "2026-02-27",
+   "actual": 5.06,
+   "predicted": 12.65,
+   "low": 2.0,
+   "high": 26.49
+  },
+  {
+   "company_name": "Clean Max Enviro Energy Solutions Limited",
+   "listing_date": "2026-03-02",
+   "actual": -8.83,
+   "predicted": -2.74,
+   "low": -12.48,
+   "high": 6.43
+  },
+  {
+   "company_name": "Omnitech Engineering Limited",
+   "listing_date": "2026-03-05",
+   "actual": -11.01,
+   "predicted": -0.24,
+   "low": -9.74,
+   "high": 9.21
+  },
+  {
+   "company_name": "Sedemac Mechatronics Limited",
+   "listing_date": "2026-03-11",
+   "actual": 13.54,
+   "predicted": -2.59,
+   "low": -12.16,
+   "high": 6.46
+  },
+  {
+   "company_name": "Rajputana Stainless Limited",
+   "listing_date": "2026-03-19",
+   "actual": 0.0,
+   "predicted": 0.34,
+   "low": -9.47,
+   "high": 10.22
+  },
+  {
+   "company_name": "Innovision Limited",
+   "listing_date": "2026-03-23",
+   "actual": -9.88,
+   "predicted": -6.48,
+   "low": -17.88,
+   "high": 3.37
+  },
+  {
+   "company_name": "GSP Crop Science Limited",
+   "listing_date": "2026-03-24",
+   "actual": 2.5,
+   "predicted": -1.59,
+   "low": -11.5,
+   "high": 7.98
+  },
+  {
+   "company_name": "Central Mine Planning & Design Institute Limited",
+   "listing_date": "2026-03-30",
+   "actual": -6.98,
+   "predicted": 2.54,
+   "low": -6.86,
+   "high": 12.5
+  },
+  {
+   "company_name": "Amir Chand Jagdish Kumar (Exports) Limited",
+   "listing_date": "2026-04-02",
+   "actual": -5.66,
+   "predicted": -3.29,
+   "low": -14.18,
+   "high": 6.78
+  },
+  {
+   "company_name": "Powerica Ltd.",
+   "listing_date": "2026-04-02",
+   "actual": -7.34,
+   "predicted": 0.4,
+   "low": -9.11,
+   "high": 9.99
+  },
+  {
+   "company_name": "Sai Parenterals Limited",
+   "listing_date": "2026-04-02",
+   "actual": 2.04,
+   "predicted": -2.22,
+   "low": -12.03,
+   "high": 7.11
+  },
+  {
+   "company_name": "Om Power Transmission Limited",
+   "listing_date": "2026-04-17",
+   "actual": 6.29,
+   "predicted": -1.02,
+   "low": -11.41,
+   "high": 9.13
+  },
+  {
+   "company_name": "OnEMI Technology Solutions Limited",
+   "listing_date": "2026-05-08",
+   "actual": 11.11,
+   "predicted": 11.2,
+   "low": 0.54,
+   "high": 24.8
+  },
+  {
+   "company_name": "CMR Green Technologies Limited",
+   "listing_date": "2026-06-10",
+   "actual": 39.58,
+   "predicted": 37.88,
+   "low": 19.2,
+   "high": 68.01
+  },
+  {
+   "company_name": "Hexagon Nutrition Limited",
+   "listing_date": "2026-06-12",
+   "actual": 7.22,
+   "predicted": 10.27,
+   "low": -0.59,
+   "high": 24.01
+  },
+  {
+   "company_name": "Turtlemint Fintech Solutions Limited",
+   "listing_date": "2026-06-29",
+   "actual": -11.25,
+   "predicted": -2.7,
+   "low": -13.06,
+   "high": 7.04
+  },
+  {
+   "company_name": "Advit Jewels Limited",
+   "listing_date": "2026-07-01",
+   "actual": 36.88,
+   "predicted": 42.44,
+   "low": 21.98,
+   "high": 75.92
+  },
+  {
+   "company_name": "CSM Technologies Limited",
+   "listing_date": "2026-07-02",
+   "actual": 0.0,
+   "predicted": -1.65,
+   "low": -12.3,
+   "high": 8.59
+  },
+  {
+   "company_name": "Knack Packaging Limited",
+   "listing_date": "2026-07-08",
+   "actual": 10.59,
+   "predicted": 5.88,
+   "low": -4.49,
+   "high": 17.83
+  },
+  {
+   "company_name": "Kusumgar Limited",
+   "listing_date": "2026-07-15",
+   "actual": 35.8,
+   "predicted": 40.91,
+   "low": 21.46,
+   "high": 72.22
+  },
+  {
+   "company_name": "Laser Power & Infra Limited",
+   "listing_date": "2026-07-16",
+   "actual": 16.82,
+   "predicted": 19.03,
+   "low": 6.86,
+   "high": 36.27
+  },
+  {
+   "company_name": "Alpine Texworld Limited",
+   "listing_date": "2026-07-21",
+   "actual": 0.0,
+   "predicted": -2.56,
+   "low": -13.2,
+   "high": 7.45
+  },
+  {
+   "company_name": "SBI Funds Management Limited",
+   "listing_date": "2026-07-21",
+   "actual": 6.85,
+   "predicted": 16.02,
+   "low": 4.44,
+   "high": 31.93
+  },
+  {
+   "company_name": "Caliber Mining and Logistics Limited",
+   "listing_date": "2026-07-24",
+   "actual": 17.98,
+   "predicted": 66.48,
+   "low": 36.53,
+   "high": 117.29
+  },
+  {
+   "company_name": "INDO-MIM Limited",
+   "listing_date": "2026-07-30",
+   "actual": 44.33,
+   "predicted": 40.06,
+   "low": 21.17,
+   "high": 70.13
+  },
+  {
+   "company_name": "Lohia Corp Limited",
+   "listing_date": "2026-07-30",
+   "actual": 8.47,
+   "predicted": 2.08,
+   "low": -7.83,
+   "high": 12.49
+  },
+  {
+   "company_name": "Manipal Health Enterprises Limited",
+   "listing_date": "2026-08-05",
+   "actual": 10.51,
+   "predicted": 3.76,
+   "low": -5.98,
+   "high": 14.39
+  },
+  {
+   "company_name": "Juniper Green Energy Limited",
+   "listing_date": "2026-08-06",
+   "actual": 8.89,
+   "predicted": 7.01,
+   "low": -2.49,
+   "high": 18.08
+  },
+  {
+   "company_name": "MV Electrosystems Limited",
+   "listing_date": "2026-08-06",
+   "actual": 22.35,
+   "predicted": 27.32,
+   "low": 12.39,
+   "high": 50.19
+  },
+  {
+   "company_name": "Ardee Industries Limited",
+   "listing_date": "2026-08-12",
+   "actual": 35.85,
+   "predicted": 31.7,
+   "low": 15.54,
+   "high": 56.85
+  },
+  {
+   "company_name": "LEAP India Limited",
+   "listing_date": "2026-08-14",
+   "actual": 4.34,
+   "predicted": 7.67,
+   "low": -2.4,
+   "high": 19.64
+  },
+  {
+   "company_name": "Technocraft Ventures Limited",
+   "listing_date": "2026-08-14",
+   "actual": 33.96,
+   "predicted": 24.44,
+   "low": 10.21,
+   "high": 45.96
+  },
+  {
+   "company_name": "Dhoot Transmission Limited",
+   "listing_date": "2026-08-17",
+   "actual": 37.77,
+   "predicted": 40.0,
+   "low": 20.63,
+   "high": 71.34
+  },
+  {
+   "company_name": "Molbio Diagnostics Limited",
+   "listing_date": "2026-08-17",
+   "actual": 21.44,
+   "predicted": 41.61,
+   "low": 21.52,
+   "high": 74.35
+  },
+  {
+   "company_name": "Milky Mist Dairy Food Limited",
+   "listing_date": "2026-08-18",
+   "actual": 17.86,
+   "predicted": 38.5,
+   "low": 19.94,
+   "high": 68.16
+  },
+  {
+   "company_name": "Shiprocket Limited",
+   "listing_date": "2026-08-19",
+   "actual": 35.05,
+   "predicted": 56.45,
+   "low": 31.23,
+   "high": 98.03
+  },
+  {
+   "company_name": "Horizon Industrial Parks Limited",
+   "listing_date": "2026-08-24",
+   "actual": 0.42,
+   "predicted": 0.36,
+   "low": -8.87,
+   "high": 9.66
+  },
+  {
+   "company_name": "Lalithaa Jewellery Mart Limited",
+   "listing_date": "2026-08-24",
+   "actual": 31.84,
+   "predicted": 35.68,
+   "low": 18.18,
+   "high": 63.32
+  },
+  {
+   "company_name": "Shankesh Jewellers Limited",
+   "listing_date": "2026-08-25",
+   "actual": 11.08,
+   "predicted": -1.13,
+   "low": -11.85,
+   "high": 9.29
+  },
+  {
+   "company_name": "Sunshine Pictures Limited",
+   "listing_date": "2026-08-25",
+   "actual": 9.97,
+   "predicted": 53.49,
+   "low": 28.84,
+   "high": 94.61
+  },
+  {
+   "company_name": "Gaja Alternative Asset Management Limited",
+   "listing_date": "2026-08-26",
+   "actual": 15.62,
+   "predicted": 20.41,
+   "low": 7.59,
+   "high": 39.0
+  },
+  {
+   "company_name": "Tempsens Instruments (India) Limited",
+   "listing_date": "2026-08-28",
+   "actual": 111.33,
+   "predicted": 79.99,
+   "low": 44.88,
+   "high": 139.61
+  },
+  {
+   "company_name": "Augmont Enterprises Limited",
+   "listing_date": "2026-08-31",
+   "actual": 21.95,
+   "predicted": 58.1,
+   "low": 31.43,
+   "high": 103.08
+  },
+  {
+   "company_name": "Skyways Air Services Limited",
+   "listing_date": "2026-09-01",
+   "actual": -10.14,
+   "predicted": 44.72,
+   "low": 23.81,
+   "high": 78.73
+  },
+  {
+   "company_name": "Symbiotec Pharmalab Limited",
+   "listing_date": "2026-09-01",
+   "actual": 0.0,
+   "predicted": 41.36,
+   "low": 21.35,
+   "high": 73.96
+  },
+  {
+   "company_name": "Annu Projects Limited",
+   "listing_date": "2026-09-02",
+   "actual": -27.27,
+   "predicted": -1.44,
+   "low": -12.08,
+   "high": 8.83
+  },
+  {
+   "company_name": "Lumino Industries Limited",
+   "listing_date": "2026-09-03",
+   "actual": 34.15,
+   "predicted": 49.14,
+   "low": 26.78,
+   "high": 85.61
+  },
+  {
+   "company_name": "ESDS Software Solution Limited",
+   "listing_date": "2026-09-04",
+   "actual": 76.46,
+   "predicted": 61.82,
+   "low": 34.16,
+   "high": 108.07
+  },
+  {
+   "company_name": "Priority Jewels Limited",
+   "listing_date": "2026-09-04",
+   "actual": 15.0,
+   "predicted": 12.69,
+   "low": 1.56,
+   "high": 27.32
+  },
+  {
+   "company_name": "Purple Style Labs Limited",
+   "listing_date": "2026-09-07",
+   "actual": -6.96,
+   "predicted": -3.19,
+   "low": -13.06,
+   "high": 6.01
+  },
+  {
+   "company_name": "Deepa Jewellers Limited",
+   "listing_date": "2026-09-08",
+   "actual": 24.86,
+   "predicted": 12.48,
+   "low": 1.35,
+   "high": 27.09
+  },
+  {
+   "company_name": "Pranav Constructions Limited",
+   "listing_date": "2026-09-15",
+   "actual": 33.06,
+   "predicted": 37.96,
+   "low": 19.78,
+   "high": 66.78
+  },
+  {
+   "company_name": "Glass Wall Systems (India) Limited",
+   "listing_date": "2026-09-16",
+   "actual": 6.59,
+   "predicted": 20.34,
+   "low": 7.48,
+   "high": 38.99
+  },
+  {
+   "company_name": "Kanohar Electricals Limited",
+   "listing_date": "2026-09-16",
+   "actual": 8.47,
+   "predicted": 31.48,
+   "low": 15.11,
+   "high": 57.17
+  },
+  {
+   "company_name": "Prasol Chemicals Limited",
+   "listing_date": "2026-09-16",
+   "actual": -9.76,
+   "predicted": 2.37,
+   "low": -7.04,
+   "high": 12.3
+  },
+  {
+   "company_name": "Asset Reconstruction Company (India) Limited",
+   "listing_date": "2026-09-17",
+   "actual": 0.0,
+   "predicted": 5.87,
+   "low": -4.07,
+   "high": 17.26
+  },
+  {
+   "company_name": "Karamtara Engineering Limited",
+   "listing_date": "2026-09-17",
+   "actual": 25.98,
+   "predicted": 18.71,
+   "low": 6.31,
+   "high": 36.39
+  },
+  {
+   "company_name": "LCC Projects Limited",
+   "listing_date": "2026-09-17",
+   "actual": 29.45,
+   "predicted": 32.83,
+   "low": 15.83,
+   "high": 59.81
+  },
+  {
+   "company_name": "Manipal Payment and Identity Solutions Limited",
+   "listing_date": "2026-09-17",
+   "actual": -2.65,
+   "predicted": -2.63,
+   "low": -12.18,
+   "high": 6.38
+  },
+  {
+   "company_name": "Rentomojo Limited",
+   "listing_date": "2026-09-17",
+   "actual": 19.42,
+   "predicted": 20.73,
+   "low": 7.67,
+   "high": 39.82
+  },
+  {
+   "company_name": "Steamhouse India Limited",
+   "listing_date": "2026-09-17",
+   "actual": 16.67,
+   "predicted": 16.58,
+   "low": 5.14,
+   "high": 32.26
+  },
+  {
+   "company_name": "Veegaland Developers Limited",
+   "listing_date": "2026-09-18",
+   "actual": 10.0,
+   "predicted": 0.24,
+   "low": -9.57,
+   "high": 10.11
+  },
+  {
+   "company_name": "Manika Plastech Limited",
+   "listing_date": "2026-09-21",
+   "actual": 0.0,
+   "predicted": 0.71,
+   "low": -9.77,
+   "high": 11.38
+  },
+  {
+   "company_name": "Hero Motors Limited",
+   "listing_date": "2026-09-23",
+   "actual": -2.38,
+   "predicted": 3.37,
+   "low": -5.91,
+   "high": 13.39
+  },
+  {
+   "company_name": "Jindal Supreme (India) Limited",
+   "listing_date": "2026-09-23",
+   "actual": 29.03,
+   "predicted": 32.49,
+   "low": 15.83,
+   "high": 58.7
+  },
+  {
+   "company_name": "SS Retail Limited",
+   "listing_date": "2026-09-23",
+   "actual": 47.17,
+   "predicted": 38.7,
+   "low": 19.55,
+   "high": 69.82
+  },
+  {
+   "company_name": "Varmora Granito Limited",
+   "listing_date": "2026-09-29",
+   "actual": 4.73,
+   "predicted": -2.07,
+   "low": -11.74,
+   "high": 7.16
+  },
+  {
+   "company_name": "Adroit Industries (India) Limited",
+   "listing_date": "2026-09-30",
+   "actual": 75.37,
+   "predicted": 46.16,
+   "low": 24.46,
+   "high": 81.8
+  },
+  {
+   "company_name": "ArMee Infotech Limited",
+   "listing_date": "2026-09-30",
+   "actual": 0.0,
+   "predicted": -1.81,
+   "low": -11.55,
+   "high": 7.53
+  },
+  {
+   "company_name": "Elevate Campuses Limited",
+   "listing_date": "2026-09-30",
+   "actual": -1.91,
+   "predicted": -1.73,
+   "low": -11.1,
+   "high": 7.3
+  },
+  {
+   "company_name": "Swastika Infra Limited",
+   "listing_date": "2026-09-30",
+   "actual": 8.11,
+   "predicted": 0.46,
+   "low": -9.52,
+   "high": 10.54
+  },
+  {
+   "company_name": "A-One Steels India Limited",
+   "listing_date": "2026-10-01",
+   "actual": 12.35,
+   "predicted": 8.57,
+   "low": -1.54,
+   "high": 20.8
+  },
+  {
+   "company_name": "Moneyview Limited",
+   "listing_date": "2026-10-01",
+   "actual": 61.76,
+   "predicted": 41.68,
+   "low": 22.08,
+   "high": 73.14
+  },
+  {
+   "company_name": "Orient Cables (India) Limited",
+   "listing_date": "2026-10-05",
+   "actual": 65.44,
+   "predicted": 39.98,
+   "low": 20.73,
+   "high": 71.0
+  },
+  {
+   "company_name": "Runwal Enterprises Limited",
+   "listing_date": "2026-10-05",
+   "actual": 0.0,
+   "predicted": -2.48,
+   "low": -12.53,
+   "high": 7.01
+  },
+  {
+   "company_name": "Srit India Limited",
+   "listing_date": "2026-10-06",
+   "actual": 13.85,
+   "predicted": 38.63,
+   "low": 19.93,
+   "high": 68.59
+  },
+  {
+   "company_name": "Nityas Gems and Jewellery Limited",
+   "listing_date": "2026-10-08",
+   "actual": 6.67,
+   "predicted": 0.87,
+   "low": -8.64,
+   "high": 10.57
+  },
+  {
+   "company_name": "Vishal Nirmiti Limited",
+   "listing_date": "2026-10-08",
+   "actual": -2.27,
+   "predicted": -3.15,
+   "low": -13.02,
+   "high": 6.06
+  },
+  {
+   "company_name": "HD Fire Protect Limited",
+   "listing_date": "2026-10-21",
+   "actual": 23.62,
+   "predicted": 60.47,
+   "low": 33.25,
+   "high": 106.04
+  },
+  {
+   "company_name": "Fusion CX Limited",
+   "listing_date": "2026-10-22",
+   "actual": 5.54,
+   "predicted": 3.57,
+   "low": -6.46,
+   "high": 14.49
+  },
+  {
+   "company_name": "Bonfiglioli Transmissions Limited",
+   "listing_date": "2026-10-23",
+   "actual": 0.0,
+   "predicted": 30.28,
+   "low": 14.46,
+   "high": 54.85
+  },
+  {
+   "company_name": "Sahajanand Medical Technologies Limited",
+   "listing_date": "2026-10-23",
+   "actual": 7.89,
+   "predicted": 11.87,
+   "low": 1.06,
+   "high": 25.83
+  },
+  {
+   "company_name": "Tonbo Imaging India Limited",
+   "listing_date": "2026-10-23",
+   "actual": 65.71,
+   "predicted": 64.45,
+   "low": 35.34,
+   "high": 113.72
+  },
+  {
+   "company_name": "Zetwerk Manufacturing Businesses Limited",
+   "listing_date": "2026-10-23",
+   "actual": 5.46,
+   "predicted": -0.25,
+   "low": -10.21,
+   "high": 9.64
+  },
+  {
+   "company_name": "Jio Platforms Limited",
+   "listing_date": "2026-10-28",
+   "actual": 21.36,
+   "predicted": 22.59,
+   "low": 9.53,
+   "high": 41.66
+  },
+  {
+   "company_name": "Paras Healthcare Limited",
+   "listing_date": "2026-10-28",
+   "actual": 3.9,
+   "predicted": -0.19,
+   "low": -10.01,
+   "high": 9.6
+  },
+  {
+   "company_name": "EAAA India Alternatives Limited",
+   "listing_date": "2026-11-02",
+   "actual": 0.63,
+   "predicted": 2.52,
+   "low": -7.24,
+   "high": 12.87
+  },
+  {
+   "company_name": "BLS Polymers Limited",
+   "listing_date": "2026-11-03",
+   "actual": 65.33,
+   "predicted": 74.83,
+   "low": 41.7,
+   "high": 131.1
+  },
+  {
+   "company_name": "SFC Environmental Technologies Limited",
+   "listing_date": "2026-11-03",
+   "actual": 7.61,
+   "predicted": 6.75,
+   "low": -3.53,
+   "high": 18.79
+  },
+  {
+   "company_name": "M. K. Sons Fine Jewels Limited",
+   "listing_date": "2026-11-04",
+   "actual": 5.56,
+   "predicted": -0.27,
+   "low": -11.09,
+   "high": 10.47
+  },
+  {
+   "company_name": "Crystal Crop Protection Limited",
+   "listing_date": "2026-11-26",
+   "actual": 2.21,
+   "predicted": 11.11,
+   "low": 0.39,
+   "high": 24.8
+  },
+  {
+   "company_name": "Mahanadi Coalfields Limited",
+   "listing_date": "2026-11-27",
+   "actual": -1.47,
+   "predicted": 0.49,
+   "low": -9.3,
+   "high": 10.4
+  },
+  {
+   "company_name": "Foodlink F&B Holdings (India) Limited",
+   "listing_date": "2026-12-03",
+   "actual": 0.52,
+   "predicted": 2.77,
+   "low": -7.51,
+   "high": 13.77
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+  "version": "v1.0.0",
+  "scenario": "post_subscription",
+  "data_label": "real",
+  "config": {
+    "hidden_sizes": [
+      32,
+      16
+    ],
+    "dropout": 0.5,
+    "learning_rate": 0.003,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "max_epochs": 300,
+    "patience": 35,
+    "lr_patience": 12,
+    "lr_factor": 0.5,
+    "huber_delta": 1.0,
+    "classification_weight": 0.5,
+    "recency_half_life_years": 3.0,
+    "grad_clip": 2.0,
+    "ensemble_size": 5,
+    "seed": 42,
+    "min_feature_coverage": 60,
+    "interval_level": 0.8,
+    "split": {
+      "train_end": "2024-12-31",
+      "val_end": "2025-12-31"
+    }
+  },
+  "n_features": 30,
+  "scale": 0.559535150652732,
+  "interval_factor": 0.9367788266449836,
+  "anchor": {
+    "kind": "gmp",
+    "constant": 0.7385375120961516,
+    "intercept": -0.4835407516861763,
+    "coefficients": {
+      "subscription_demand_score": 0.18083045727248453,
+      "qib_demand": 0.28277826683208346,
+      "nii_demand": -0.0973336558039033,
+      "retail_demand_score": 0.1544039206486476
+    },
+    "medians": {
+      "subscription_demand_score": 2.125288378734975,
+      "qib_demand": 2.258633205464863,
+      "nii_demand": 2.7232671669070703,
+      "retail_demand_score": 1.7715567619105355
+    }
+  },
+  "preprocessor": {
+    "min_coverage": 60,
+    "numeric": [
+      "log_issue_price",
+      "log_issue_size",
+      "market_momentum",
+      "market_sentiment_score",
+      "recent_ipo_gain",
+      "sector_recent_gain",
+      "gmp_score",
+      "gmp_available",
+      "qib_demand",
+      "nii_demand",
+      "retail_demand_score",
+      "institutional_demand_score",
+      "subscription_demand_score"
+    ],
+    "dropped": {
+      "valuation_score": "only 0 training values",
+      "leverage_score": "only 0 training values",
+      "revenue_growth_score": "only 0 training values",
+      "profitability_score": "only 0 training values"
+    },
+    "lower": [
+      3.1438323768230547,
+      3.1193060190248354,
+      -13.596599999999999,
+      -1.0,
+      4.549262857142858,
+      3.9261287458333327,
+      -0.28995202479673193,
+      0.0,
+      0.0,
+      0.09531017980432487,
+      0.1267420924941546,
+      0.22676086765619025,
+      0.5873385970611724
+    ],
+    "upper": [
+      7.312551488275222,
+      9.241724902557758,
+      11.669099999999998,
+      1.0,
+      41.6840313715311,
+      39.73418077267975,
+      2.313708322853532,
+      1.0,
+      4.937951659258677,
+      6.498696267317789,
+      4.9441045357253754,
+      4.981113217566792,
+      4.756931710570507
+    ],
+    "medians": [
+      5.521460917862246,
+      6.214608098422191,
+      1.735,
+      0.0,
+      20.722243461538458,
+      19.253195583333337,
+      0.5479382615319193,
+      0.0,
+      2.258633205464863,
+      2.7232671669070703,
+      1.7715567619105355,
+      2.3249033827618844,
+      2.125288378734975
+    ],
+    "means": [
+      5.424876810583692,
+      6.017784346626109,
+      1.254437806873977,
+      0.25040916530278234,
+      20.784105976284227,
+      19.497882638388784,
+      0.6397487480037638,
+      0.23240589198036007,
+      2.4006260225125673,
+      2.768359003252181,
+      1.9354392978614963,
+      2.4890411711043154,
+      2.2929543278482205
+    ],
+    "scales": [
+      0.9689227829138863,
+      1.4187890770619334,
+      5.042506155323532,
+      0.7934752310186225,
+      9.043808870754276,
+      9.129550586846273,
+      0.6219654508180513,
+      0.4223664207215972,
+      1.357445918735437,
+      1.8657112049223115,
+      1.1639015159697756,
+      1.4146128910016411,
+      1.2509200227803898
+    ],
+    "indicators": [
+      "qib_demand",
+      "institutional_demand_score",
+      "subscription_demand_score"
+    ],
+    "categories": {
+      "sector": [
+        "Automobile & Components",
+        "Chemicals & Agri Inputs",
+        "Consumer Goods & Retail",
+        "Energy & Power",
+        "Financial Services",
+        "Healthcare & Pharma",
+        "Industrials & Capital Goods",
+        "Infrastructure & Construction",
+        "Logistics & Business Services",
+        "Media, Travel & Hospitality",
+        "Metals & Mining",
+        "Real Estate",
+        "Technology & Telecom",
+        "Textiles & Apparel"
+      ]
+    }
+  },
+  "context": {
+    "as_of": "2026-12-03",
+    "recent_ipo_gain": 15.565862653061226,
+    "sector_recent_gain": {
+      "Automobile & Components": 12.237020884353742,
+      "Chemicals & Agri Inputs": 13.981840884353744,
+      "Consumer Goods & Retail": 16.960827551020408,
+      "Energy & Power": 8.35064088435374,
+      "Financial Services": 12.270647551020408,
+      "Healthcare & Pharma": 12.449914217687075,
+      "Industrials & Capital Goods": 23.507794217687078,
+      "Infrastructure & Construction": 13.775947551020408,
+      "Logistics & Business Services": 2.895327551020409,
+      "Media, Travel & Hospitality": 11.805620884353742,
+      "Metals & Mining": 21.942634217687075,
+      "Real Estate": 9.093234217687074,
+      "Technology & Telecom": 17.459794217687076,
+      "Textiles & Apparel": 18.680694217687073
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# local databases
+*.db
+*.sqlite3
+
+# data: third-party files are downloaded, not redistributed (docs/data_sources.md)
+datasets/raw/*
+datasets/processed/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+
+# models from local or API retraining. Reviewed versions such as v1.0.0 are committed.
+artifacts/v2[0-9][0-9][0-9]*/
+artifacts/demo*/
+artifacts/*.tmp
+
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.vercel/
+
+# system and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

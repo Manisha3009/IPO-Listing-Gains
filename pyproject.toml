@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]  # FastAPI uses calls such as Query() and Depends() as defaults
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E501", "E402", "I001", "E702"]
